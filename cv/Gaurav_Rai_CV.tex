@@ -43,8 +43,6 @@
     \textit{#3} & \\
   \end{tabularx}\vspace{-3pt}}
 
-\newcommand{\pro}{{\scriptsize\faCircle}\,}
-\newcommand{\famil}{{\scriptsize\faCircle[regular]}\,}
 \newcommand{\gh}[1]{\href{https://github.com/#1}{\texttt{github.com/#1}}}
 
 \begin{document}
@@ -70,7 +68,7 @@
 
 %---------------------------------- EXPERIENCE --------------------------------
 \section{Experience}
-\entry{Hewlett Packard Enterprise \,{\small $|$ \href{https://github.com/adyasinghal/bgp-ai-troubleshooter}{\texttt{GitHub}}}}{06/2026 -- 11/2026}
+\entry{Hewlett Packard Enterprise \,{\small $|$} Project Intern \,{\small $|$ \href{https://github.com/adyasinghal/bgp-ai-troubleshooter}{\texttt{GitHub}}}}{06/2026 -- 11/2026}
       {HPE CPP-2 Program: Real-Time AI Network Troubleshooter for BGP Switches}{Team project}
 \begin{itemize}
   \item Built an AI troubleshooter that takes a plain-language BGP fault report, investigates the live switch over SSH/REST
@@ -80,12 +78,15 @@
 \end{itemize}
 
 \vspace{3pt}
-\entry{Shiv Nadar University \,{\small $|$} Undergraduate Researcher, OUR Program}{10/2025 -- 08/2026}
-      {Advisors: Dr.\ Snehasis Mukherjee, Dr.\ Pooja Singh}{\textbf{Accepted at IndoML}}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  \textbf{Shiv Nadar University \,{\small $|$} Undergraduate Researcher, OUR Program} & 10/2025 -- 08/2026 \\
+  \textit{Project: A Lightweight Quantization-Aware Degradation-Guided Image Super-Resolution Framework} & \textit{\textbf{Accepted at IndoML}} \\
+  \textit{Advisors: Dr.\ Snehasis Mukherjee, Dr.\ Pooja Singh} & \\
+\end{tabularx}\vspace{-3pt}
 \begin{itemize}
   \item Designed a \textbf{9.61M-parameter}, backbone-free SR network, $\sim$40$\times$ smaller than 400M-parameter adapter-based
         diffusion methods, using a Feature Difference Instruction (FDI) module for degradation-aware conditioning.
-  \item INT8 quantization-aware training costs only \textbf{0.14\,dB PSNR}, enabling edge deployment; evaluated on DIV2K, RealSR, DRealSR.
+  \item INT8 QAT costs only \textbf{0.14\,dB PSNR} for edge deployment; evaluated on DIV2K, RealSR and DRealSR.
 \end{itemize}
 
 %----------------------------------- PROJECTS ---------------------------------
@@ -93,7 +94,7 @@
 \project{PACT-KV: Tier-Aware KV Cache Management for LLM Inference}{https://github.com/gauravrai1704/tier-aware-kv-cache}{Python, C++, CUDA, Rust \,$|$\, \textbf{\upshape Accepted at ICDCIT}}{02/2026 -- Present}
 \begin{itemize}
   \item Led a 3-member team building a cost-aware KV-cache manager across GPU VRAM and CPU DRAM that extends servable context
-        \textbf{2.7$\times$} (2,560$\rightarrow$8,192+ tokens, Mistral-7B, RTX A4000) at \textbf{$<$0.5\%} throughput overhead.
+        \textbf{3.2$\times$} (2,560$\rightarrow$8,192+ tokens, Mistral-7B, RTX A4000) at \textbf{$<$0.5\%} throughput overhead.
   \item AOL-based placement holds a \textbf{100\%} KV hit rate across 5 workloads where LRU collapses to 2.8\%.
 \end{itemize}
 
@@ -102,7 +103,7 @@
 \begin{itemize}
   \item Retrieval for India's 2024 criminal-code overhaul (IPC$\rightarrow$BNS): links renumbered sections, selects the code in force
         by incident date, and handles English, Hindi and Hinglish queries; a research agent verifies every statute it returns.
-  \item Beats the published lexical baseline on IL-PCSR (EMNLP 2025), statute \textbf{MAP 0.220 vs.\ 0.194}; computes the correct punishment \textbf{86\%} of the time vs.\ 6\% for an extractive baseline.
+  \item Beats IL-PCSR's published lexical baseline (statute \textbf{MAP 0.220 vs.\ 0.194}); correct punishment \textbf{86\%} vs.\ 6\%.
 \end{itemize}
 
 \vspace{3pt}
@@ -122,14 +123,14 @@
 \end{itemize}
 
 %------------------------------------ SKILLS ----------------------------------
-\section{Skills \hfill {\normalsize\mdseries\color{black} \pro Proficient \quad \famil Familiar}}
+\section{Skills \hfill {\normalsize\mdseries\color{black} *: familiar}}
 \begin{itemize}
-  \item \textbf{Languages:} \pro Java, Python, C \quad \famil C++, MIPS Assembly, Rust, CUDA, Solidity
-  \item \textbf{Machine Learning \& AI:} \pro PyTorch, TensorFlow, Transformers, Scikit-learn, NumPy, Pandas, Computer Vision \quad
-        \famil Agentic Systems, Generative AI, RAG
-  \item \textbf{Backend \& Systems:} \pro FastAPI, WebSockets, Multithreading, Caching (LRU), Memory Management
-  \item \textbf{Infrastructure \& Tools:} \pro Linux, Docker, Git, MySQL, Cloud (AWS), React \& Vite \quad \famil HPC, Ollama, Hardhat
-  \item \textbf{Business Applications:} \pro Power BI \quad \famil Dynamics 365
+  \item \textbf{Languages:} Java, Python, C, C++*, MIPS Assembly*, Rust*, CUDA*, Solidity*
+  \item \textbf{Machine Learning \& AI:} PyTorch, TensorFlow, Transformers, Scikit-learn, NumPy, Pandas, Computer Vision,
+        Agentic Systems*, Generative AI*, RAG*
+  \item \textbf{Backend \& Systems:} FastAPI, WebSockets, Multithreading, Caching (LRU), Memory Management
+  \item \textbf{Infrastructure \& Tools:} Linux, Docker, Git, MySQL, Cloud (AWS), React \& Vite, HPC*, Ollama*, Hardhat*
+  \item \textbf{Business Applications:} Power BI, Dynamics 365*
 \end{itemize}
 
 %------------------------------------ AWARDS ----------------------------------

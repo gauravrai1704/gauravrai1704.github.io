@@ -52,7 +52,7 @@ export const projects = [
       'CUDA VMM (cuMemMap) keeps virtual addresses fixed, so the attention kernel never sees a migration.',
     ],
     metrics: [
-      { v: '2.7×', l: 'servable context on an RTX A4000, Mistral-7B FP16' },
+      { v: '3.2×', l: 'servable context on an RTX A4000, Mistral-7B FP16' },
       { v: '1.000', l: 'KV hit rate on every workload (LRU: 0.028 on 2Wiki)' },
       { v: '<0.5%', l: 'throughput overhead on real hardware' },
       { v: '98.0%', l: 'prefetch accuracy vs 77.3% for a recency heuristic' },
@@ -297,7 +297,7 @@ export const log = [
     date: '2026',
     title: 'PACT-KV accepted at ICDCIT',
     org: 'International Conference on Distributed Computing and Intelligent Technology',
-    body: 'Phase-aware, cost-optimal KV-cache tiering for memory-constrained LLM inference: 2.7× servable context at under 0.5% throughput overhead.',
+    body: 'Phase-aware, cost-optimal KV-cache tiering for memory-constrained LLM inference: 3.2× servable context at under 0.5% throughput overhead.',
     tag: 'paper',
   },
   {
@@ -351,7 +351,7 @@ export const log = [
 ];
 
 export const bootLines = [
-  ['ok', 'serve  /pact-kv', 'llm ctx ×2.7 · ICDCIT'],
+  ['ok', 'serve  /pact-kv', 'llm ctx ×3.2 · ICDCIT'],
   ['ok', 'ground /kanoon-bridge', 'rag · 86% correct'],
   ['ok', 'quant  /fdi-sr', 'int8 · −0.14dB'],
   ['ok', 'prove  /trusttier', 'zkml · gas −66%'],
