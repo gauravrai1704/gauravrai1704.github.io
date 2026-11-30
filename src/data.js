@@ -108,8 +108,8 @@ export const projects = [
     title: 'Real-time AI network troubleshooter for BGP switches',
     year: '2026',
     domains: ['llm', 'ml', 'net'],
-    status: 'In progress · HPE CPP-2',
-    role: 'Contributor on a six-person team in the HPE CPP-2 program.',
+    status: 'HPE CPP-2 · Jun–Nov 2026',
+    role: 'Project Intern at HPE (CPP-2 program), on a six-person team.',
     team: 'Team of 6 · HPE',
     oneliner: 'Describe a BGP outage in plain words; it logs into the router, investigates, and names the root cause and the fix.',
     problem:
@@ -140,8 +140,8 @@ export const projects = [
     title: 'Lightweight quantization-aware, degradation-guided super-resolution',
     year: '2025–26',
     domains: ['ml'],
-    status: 'Under review · ICVGIP 2026',
-    role: 'Undergraduate researcher, OUR program, advised by Dr. Pooja Singh.',
+    status: 'Accepted · IndoML',
+    role: 'Undergraduate researcher, OUR program, advised by Dr. Snehasis Mukherjee and Dr. Pooja Singh.',
     team: 'Research',
     oneliner: 'Close to diffusion-level perceptual quality at 9.61M parameters, quantized to INT8 for edge cameras.',
     problem:
@@ -302,8 +302,8 @@ export const log = [
   },
   {
     hash: 'a7f3c21',
-    date: 'Jun 2026 → now',
-    title: 'HPE CPP-2 Program',
+    date: 'Jun → Nov 2026',
+    title: 'Project Intern, HPE CPP-2 Program',
     org: 'Hewlett Packard Enterprise',
     body: 'Real-time AI network troubleshooter for BGP switches: rules → ML → LLM diagnosis over live FRRouting telemetry.',
     tag: 'work',
@@ -334,10 +334,10 @@ export const log = [
   },
   {
     hash: 'c41d88e',
-    date: 'Oct 2025 → now',
+    date: 'Oct 2025 → Aug 2026',
     title: 'Undergraduate Researcher, OUR Program',
-    org: 'Shiv Nadar University · Dr. Pooja Singh',
-    body: 'Edge image restoration: a 9.61M-parameter, INT8-quantized super-resolution model (FDI-SR), under review at ICVGIP 2026.',
+    org: 'Shiv Nadar University · Dr. Snehasis Mukherjee & Dr. Pooja Singh',
+    body: 'Edge image restoration: a 9.61M-parameter, INT8-quantized super-resolution model (FDI-SR), accepted at IndoML.',
     tag: 'research',
   },
   {
@@ -345,7 +345,7 @@ export const log = [
     date: '2024 → 2028',
     title: 'B.Tech, Computer Science & Engineering',
     org: 'Shiv Nadar University, Delhi NCR',
-    body: "CGPA 9.52 · Dean's List (top 10% of CSE) · HCLTech Campus Ambassador · ACM AI-ML team · TEDx organizing team (2024).",
+    body: "CGPA 9.52 · Dean's List (top 10% of CSE) · TA, Object-Oriented Programming (Aug–Nov 2026) · ACM AI-ML team · TEDx organizing team (2024).",
     tag: 'edu',
   },
 ];
@@ -356,5 +356,5 @@ export const bootLines = [
   ['ok', 'quant  /fdi-sr', 'int8 · −0.14dB'],
   ['ok', 'prove  /trusttier', 'zkml · gas −66%'],
   ['ok', 'search /symport', '8,302 < 8,452'],
-  ['..', 'agent  /bgp', 'in progress'],
+  ['ok', 'agent  /bgp', 'rules → ml → llm'],
 ];
