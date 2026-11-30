@@ -1,0 +1,155 @@
+%-------------------------------------------------------------------------------
+% Gaurav Rai — CV (IndoML)
+% Compile: pdflatex Gaurav_Rai_CV.tex
+%-------------------------------------------------------------------------------
+\documentclass[10pt]{article}
+
+\usepackage[a4paper,top=0.35in,bottom=0.35in,left=0.5in,right=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1F3A93}
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedright
+
+% Section headings: small caps with a rule
+\titleformat{\section}{\vspace{-3pt}\scshape\large\color{accent}}{}{0em}{}[\color{black!40}\titlerule\vspace{-2pt}]
+\titlespacing*{\section}{0pt}{4pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.1em, itemsep=0pt, topsep=1pt, parsep=1pt, label=\textbullet}
+
+% \entry{Left bold}{Right}{Left italic}{Right italic}
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabularx}\vspace{-3pt}}
+
+% \project{Name}{GitHub URL}{Stack}{Dates}
+\newcommand{\project}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} \,{\small $|$ \href{#2}{\texttt{GitHub}}} & #4 \\
+    \textit{\small #3} & \\
+  \end{tabularx}\vspace{-3pt}}
+
+\newcommand{\gh}[1]{\href{https://github.com/#1}{\texttt{github.com/#1}}}
+
+\begin{document}
+
+%----------------------------------- HEADER -----------------------------------
+\begin{center}
+  {\Huge\scshape Gaurav Rai}\\[3pt]
+  \small
+  \href{mailto:gr377@snu.edu.in}{gr377@snu.edu.in} \;$\cdot$\;
+  +91-9031698396 \;$\cdot$\;
+  New Delhi, India \;$\cdot$\;
+  \href{https://github.com/gauravrai1704}{github.com/gauravrai1704} \;$\cdot$\;
+  \href{https://www.linkedin.com/in/gaurav-rai-4a39602ba}{LinkedIn} \;$\cdot$\;
+  \href{https://gauravrai1704.github.io}{gauravrai1704.github.io}
+\end{center}
+\vspace{-6pt}
+
+%---------------------------------- EDUCATION ---------------------------------
+\section{Education}
+\entry{Shiv Nadar University, Delhi NCR}{2024 -- 2028 (expected)}
+      {B.Tech in Computer Science and Engineering}{CGPA: 9.52 / 10}
+
+%-------------------------------- PUBLICATIONS --------------------------------
+\section{Publications}
+\begin{itemize}
+  \item \textbf{G.~Rai} et al. \textit{PACT-KV: Phase-Aware Cost-Optimal Tiering for Memory-Constrained LLM Inference.}
+        \textbf{Accepted at ICDCIT.}
+  \item \textbf{G.~Rai} et al. \textit{A Lightweight Quantization-Aware Degradation-Guided Image Super-Resolution Framework.}
+        Under review, ICVGIP 2026.
+\end{itemize}
+
+%---------------------------------- EXPERIENCE --------------------------------
+\section{Research \& Industry Experience}
+\entry{Hewlett Packard Enterprise \,{\small $|$ \href{https://github.com/adyasinghal/bgp-ai-troubleshooter}{\texttt{GitHub}}}}{06/2026 -- Present}
+      {HPE CPP-2 Program: Real-Time AI Network Troubleshooter for BGP Switches}{Team project}
+\begin{itemize}
+  \item Built an AI troubleshooter that takes a plain-language BGP fault report, investigates the live switch over SSH/REST
+        and returns the root cause and the fix, developed on FRRouting routers in a Containerlab fault lab.
+  \item Three-stage diagnosis, cheapest first: a deterministic rule book, a scikit-learn classifier over 17 fault classes,
+        and a tool-calling LLM agent (local \texttt{qwen2.5:7b} via Ollama) with guardrails; uncertain verdicts are flagged for
+        engineer review and corrected runs are fed back into the classifier's training set.
+\end{itemize}
+
+\entry{Shiv Nadar University \,{\small $|$} Undergraduate Researcher, OUR Program}{10/2025 -- Present}
+      {Lightweight Quantization-Aware Degradation-Guided Image Super-Resolution}{Advisor: Dr.\ Pooja Singh}
+\begin{itemize}
+  \item Designed a \textbf{9.61M-parameter}, backbone-free SR network, $\sim$40$\times$ smaller than 400M-parameter adapter-based
+        diffusion methods, using a Feature Difference Instruction (FDI) module for degradation-aware conditioning.
+  \item INT8 quantization-aware training costs only \textbf{0.14\,dB PSNR} (23.73$\rightarrow$23.59\,dB on DIV2K-Val);
+        evaluated on DIV2K, RealSR and DRealSR; trained on $\sim$350K quality-filtered FLUX-generated images.
+\end{itemize}
+
+%----------------------------------- PROJECTS ---------------------------------
+\section{Selected Projects}
+\project{PACT-KV: Tier-Aware KV Cache Management for LLM Inference}{https://github.com/gauravrai1704/tier-aware-kv-cache}{Python, C++, CUDA, Rust}{02/2026 -- Present}
+\begin{itemize}
+  \item Led a 3-member team building a cost-aware KV-cache manager across GPU VRAM and CPU DRAM that extends servable context
+        \textbf{2.7$\times$} (2,560$\rightarrow$8,192+ tokens, Mistral-7B, RTX A4000) at \textbf{$<$0.5\%} throughput overhead.
+  \item AOL-based placement holds a 100\% KV hit rate across 5 workloads where LRU collapses to 2.8\%; an LSTM attention-pattern
+        prefetcher reaches 98.0\% accuracy vs.\ 77.3\% for a recency heuristic.
+\end{itemize}
+
+\project{Kanoon-Bridge: Version-Aware Legal Retrieval with Verified LLM Answers}{https://github.com/gauravrai1704/Kanoon-bridge}{Python, BM25F, LTR, Ollama}{10/2026 -- 11/2026}
+\begin{itemize}
+  \item Retrieval for India's 2024 criminal-code overhaul (IPC$\rightarrow$BNS): links renumbered sections, selects the code in force
+        by incident date, and handles English, Hindi and Hinglish queries; a research agent verifies every statute it returns.
+  \item Beats the published lexical baseline on IL-PCSR (EMNLP 2025), statute \textbf{MAP 0.220 vs.\ 0.194}; doubles MAP on 995 real
+        bail orders (0.047$\rightarrow$0.100); computes the correct punishment \textbf{86\%} of the time vs.\ 6\% for an extractive baseline.
+\end{itemize}
+
+\project{TrustTier: Cost-Tiered zkML Verification of DeFi Liquidations}{https://github.com/gauravrai1704/TrustTier}{Solidity, EZKL/Halo2, Python}{09/2026 -- 11/2026}
+\begin{itemize}
+  \item Risk model trained on 57K real Aave V2 position-days (\textbf{ROC-AUC 0.921}); its verdict is proven on-chain with a
+        Halo2 zk-SNARK bound to the registered weights' hash, on inputs the contract computes itself.
+  \item Verification strength scales with risk, cutting decision gas by \textbf{66\%} on real borrowers; on 3,000 stress-tested positions,
+        forced liquidations fall 2,461$\rightarrow$373 and insolvencies 61$\rightarrow$6 vs.\ the health-factor rule.
+\end{itemize}
+
+\project{SymPort: Short Solutions for Large Rubik's Cubes}{https://github.com/gauravrai1704/Rubik}{Python, PyTorch, Numba}{11/2026}
+\begin{itemize}
+  \item Built the shared cube engine, beam search and benchmark harness for 8 solvers (incl.\ learned-heuristic search) on
+        N$\times$N$\times$N cubes; every solution is replayed and verified.
+  \item SymPort beats the best published Kaggle Santa 2023 solutions on average for N$=$4--7 (\textbf{8,302 vs.\ 8,452} total moves,
+        sign test $p=0.008$); NetGain is 26\% shorter than a Demaine-style baseline on a 20$\times$20$\times$20 cube.
+\end{itemize}
+
+%------------------------------------ SKILLS ----------------------------------
+\section{Technical Skills}
+\begin{itemize}
+  \item \textbf{ML \& AI:} PyTorch, TensorFlow, Transformers, scikit-learn, quantization-aware training, LLM agents \& tool use, RAG, learning to rank, zkML (EZKL)
+  \item \textbf{Languages:} Python, Java, C, C++, CUDA, Rust, Solidity
+  \item \textbf{Systems \& Tools:} Linux, Docker, Git, FastAPI, Ollama, MySQL, AWS, Hardhat, React
+\end{itemize}
+
+%------------------------------------ AWARDS ----------------------------------
+\section{Awards \& Achievements}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+  \textbullet\ \textbf{Dean's List Scholar:} top 10\% of department & \textbullet\ \textbf{HPE Think-a-Thon 2026:} 2nd Runner-up (nationwide) \\
+  \hspace{0.8em}(SGPA 9.84 in Sem 3; 10.0 in Sem 4) & \textbullet\ \textbf{Flipkart GRiD 2026:} Semifinalist \\
+  \textbullet\ \textbf{Ericsson Edge Academia Program:} selected & \\
+  \hspace{0.8em}among the top students & \\
+\end{tabularx}
+
+%------------------------------- EXTRA-CURRICULAR -----------------------------
+\section{Extra-curricular Activities}
+\begin{itemize}
+  \item \textbf{Teaching Assistant}, Object-Oriented Programming, Shiv Nadar University (08/2026 -- 12/2026).
+  \item Member, AI-ML team of the ACM Student Chapter; university TEDx team (2024 event).
+\end{itemize}
+
+\end{document}
